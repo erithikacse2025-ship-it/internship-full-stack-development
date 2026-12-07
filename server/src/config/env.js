@@ -6,13 +6,17 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 const nodeEnv = process.env.NODE_ENV || 'development';
 const fallbackDevSecret = crypto.randomBytes(32).toString('hex');
+const isVercel = Boolean(process.env.VERCEL);
 
-if (nodeEnv === 'production' && !process.env.JWT_SECRET) {
+if (nodeEnv === 'production' && !isVercel && !process.env.JWT_SECRET) {
   throw new Error('FATAL: JWT_SECRET environment variable must be set in production.');
 }
 
 const env = {
   nodeEnv,
+  isVercel,
+  hasJwtSecret: Boolean(process.env.JWT_SECRET),
+  hasMongoUri: Boolean(process.env.MONGO_URI),
   port: Number(process.env.PORT) || 5000,
   mongoUri: process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/teamflow',
   enableMemoryDbFallback:

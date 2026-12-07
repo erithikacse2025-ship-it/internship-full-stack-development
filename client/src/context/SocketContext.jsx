@@ -40,10 +40,20 @@ export function SocketProvider({ children }) {
       return undefined;
     }
 
-    const socketUrl = import.meta.env.VITE_SOCKET_URL || window.location.origin;
+    const explicitSocketUrl = import.meta.env.VITE_SOCKET_URL;
+    const isVercelStatic =
+      !explicitSocketUrl && window.location.hostname.endsWith('.vercel.app');
+    if (isVercelStatic) {
+      setSocket(null);
+      setConnected(false);
+      return undefined;
+    }
+
+    const socketUrl = explicitSocketUrl || window.location.origin;
     const client = io(socketUrl, {
       auth: { token },
       transports: ['websocket', 'polling'],
+      reconnectionAttempts: 5,
     });
 
     client.on('connect', () => setConnected(true));

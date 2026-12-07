@@ -153,7 +153,20 @@ npm run build:client
 
 ## Deployment Guide
 
-### Backend (Render / Railway / Fly.io / VPS)
+### Option 1: All-in-One Deployment on Vercel (Recommended for Demo)
+The repository includes [vercel.json](vercel.json) and [api/index.js](api/index.js) to serve the Vite React frontend (`client/dist`) and mount the Express REST API (`/api/*`) as a Vercel Serverless Function.
+
+1. Import `erithikacse2025-ship-it/internship-full-stack-development` into **Vercel** with **Root Directory** set to `./` (default).
+2. Add the following **Environment Variables** in **Vercel → Project → Settings → Environment Variables**:
+   - `MONGO_URI` = your MongoDB Atlas connection string (allow `0.0.0.0/0` in Atlas Network Access)
+   - `JWT_SECRET` = a strong random 32+ character string
+   - `AUTO_SEED_DEMO` = `true` (automatically populates demo users, workspaces, projects, and tasks on first request)
+   - `NODE_ENV` = `production`
+3. Trigger **Redeploy**. *(Note: Real-time WebSockets via Socket.IO are automatically disabled on Vercel serverless; all REST workflows work normally.)*
+
+### Option 2: Separate Backend (Render / Railway / Fly.io) + Frontend (Vercel)
+
+#### Backend (Render / Railway / Fly.io / VPS)
 1. Set environment variables:
    - `NODE_ENV=production`
    - `PORT=5000`
